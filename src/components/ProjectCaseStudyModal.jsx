@@ -131,20 +131,6 @@ export default function ProjectCaseStudyModal({ project, onClose }) {
             </ul>
           </section>
 
-          {/* My Contribution (AmbagPay) */}
-          {project.contribution && (
-            <section className="p-4 rounded-2xl border border-[#5CE65C]/25 bg-[#5CE65C]/[0.07] flex items-center gap-3">
-              <UserCheck
-                className="w-4 h-4 text-[#5CE65C] shrink-0"
-                aria-hidden="true"
-              />
-              <div className="text-xs sm:text-sm">
-                <span className="font-semibold text-white">My Contribution: </span>
-                <span className="text-[#D4D4D4]">{project.contribution}</span>
-              </div>
-            </section>
-          )}
-
           {/* Technologies Used */}
           <section className="space-y-2.5">
             <h3 className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] font-semibold text-[#5CE65C]">
