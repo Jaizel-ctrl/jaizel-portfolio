@@ -1,0 +1,212 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    background-color: #070B08;
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', 'Poppins', system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #070B08;
+    color: #FFFFFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #5CE65C;
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: rgba(92, 230, 92, 0.28);
+    color: #FFFFFF;
+  }
+}
+
+@keyframes cardStackIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fanBack {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-14px, 8px) rotate(-2deg);
+  }
+}
+
+@keyframes fanMid {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate(-6px, 0) rotate(-5deg);
+  }
+}
+
+@keyframes fanFront {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes portraitSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgePopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-cardStackIn {
+  animation: cardStackIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
+}
+
+.animate-fanBack {
+  animation: fanBack 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+.animate-fanMid {
+  animation: fanMid 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+.animate-fanFront {
+  animation: fanFront 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.75s both;
+}
+
+.animate-portraitSlideUp {
+  animation: portraitSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+}
+
+.animate-badgePopIn {
+  animation: badgePopIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.85s both;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070B08;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1A261D;
+  border-radius: 9999px;
+}
+
+/* Radial emerald-green ambient spotlights */
+.spotlight-top-left {
+  background: radial-gradient(
+    560px circle at 8% 8%,
+    rgba(92, 230, 92, 0.16),
+    transparent 68%
+  );
+}
+
+.spotlight-center-right {
+  background: radial-gradient(
+    600px circle at 92% 46%,
+    rgba(92, 230, 92, 0.16),
+    transparent 70%
+  );
+}
+
+.spotlight-hero-card {
+  background: radial-gradient(
+    360px circle at 50% 50%,
+    rgba(92, 230, 92, 0.22),
+    rgba(22, 101, 52, 0.12) 48%,
+    transparent 74%
+  );
+}
+
+/* Glowing Custom Cursor Follower */
+.cursor-orb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(
+    circle,
+    rgba(92, 230, 92, 0.65) 0%,
+    rgba(92, 230, 92, 0.22) 48%,
+    transparent 74%
+  );
+  filter: blur(4px);
+  will-change: transform, opacity;
+  transition: opacity 200ms ease;
+}
+
+/* Scroll reveal for About section */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (pointer: coarse) {
+  .cursor-orb {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .cursor-orb {
+    display: none;
+  }
+
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+  }
+}
