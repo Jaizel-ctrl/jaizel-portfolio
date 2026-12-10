@@ -103,7 +103,6 @@ export const PROJECTS = [
       'Gemini AI',
       'BNB Smart Chain',
     ],
-    contribution: 'Sole developer of the project.',
     statusLabel:
       'Hackathon Project • BCC 2026 × Binance Academy Hackathon (Team Kiro) • Public GitHub Repository Available',
     githubUrl: 'https://github.com/jvfaigao/AmbagPay',
