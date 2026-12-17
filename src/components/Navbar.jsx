@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import CrossfadeIcon from './CrossfadeIcon';
 
 const NAV_LINKS = [
   { id: 'home', label: 'Home' },
@@ -91,16 +92,17 @@ export default function Navbar({ activeSection }) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-xl border border-white/10 bg-[#0D140F] text-white hover:border-[#5CE65C]/50 transition-colors"
+            className="md:hidden min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-[#0D140F] text-white hover:border-[#5CE65C]/50 transition-colors"
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
           >
-            {mobileOpen ? (
-              <X className="w-5 h-5" aria-hidden="true" />
-            ) : (
-              <Menu className="w-5 h-5" aria-hidden="true" />
-            )}
+            <CrossfadeIcon
+              active={mobileOpen}
+              className="w-5 h-5"
+              defaultIcon={<Menu className="w-5 h-5" />}
+              activeIcon={<X className="w-5 h-5" />}
+            />
           </button>
         </div>
       </nav>

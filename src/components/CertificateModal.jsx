@@ -67,7 +67,7 @@ export default function CertificateModal({ certificate, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] border border-white/10 bg-[#0D140F] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.85)]"
+        className="animate-modal-expand w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] border border-white/10 bg-[#0D140F] shadow-[0_32px_80px_-16px_rgba(0,0,0,0.85)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Modal Header */}

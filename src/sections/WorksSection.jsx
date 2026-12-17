@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROJECT_FILTERS, PROJECTS } from '../data/projects';
 import GitHubIcon from '../components/GitHubIcon';
+import MagneticText from '../components/MagneticText';
 import ProjectPreview from '../components/ProjectPreview';
 
 function getVisibleCount() {
@@ -15,7 +16,15 @@ export default function WorksSection({ onSelectProject }) {
   const [activeFilter, setActiveFilter] = useState('All');
   const [visibleCount, setVisibleCount] = useState(getVisibleCount);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [rubberOffset, setRubberOffset] = useState(0);
   const touchStartX = useRef(null);
+  const rubberTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rubberTimerRef.current) window.clearTimeout(rubberTimerRef.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onResize = () => {
@@ -41,11 +50,28 @@ export default function WorksSection({ onSelectProject }) {
     setCurrentIndex(0);
   };
 
+  const triggerRubberBand = (direction) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setRubberOffset(direction === 'left' ? 18 : -18);
+    if (rubberTimerRef.current) window.clearTimeout(rubberTimerRef.current);
+    rubberTimerRef.current = window.setTimeout(() => {
+      setRubberOffset(0);
+    }, 180);
+  };
+
   const handlePrev = () => {
+    if (currentIndex === 0) {
+      triggerRubberBand('left');
+      return;
+    }
     setCurrentIndex((prev) => Math.max(0, prev - 1));
   };
 
   const handleNext = () => {
+    if (currentIndex >= maxIndex) {
+      triggerRubberBand('right');
+      return;
+    }
     setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
   };
 
@@ -81,7 +107,7 @@ export default function WorksSection({ onSelectProject }) {
         {/* Centered Heading + Category Filter Pills */}
         <div className="text-center max-w-2xl mx-auto space-y-4 mb-5">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white">
-            View My Work
+            <MagneticText text="View My Work" radius={80} strength={11} />
           </h2>
 
           <div
@@ -148,13 +174,13 @@ export default function WorksSection({ onSelectProject }) {
             onTouchEnd={handleTouchEnd}
           >
             <div
-              className={`flex items-stretch transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              className={`flex items-stretch transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isCenteredSparse ? 'justify-center' : ''
               }`}
               style={{
                 transform: isCenteredSparse
-                  ? 'translateX(0%)'
-                  : `translateX(-${(currentIndex * 100) / visibleCount}%)`,
+                  ? `translateX(${rubberOffset}px)`
+                  : `translateX(calc(-${(currentIndex * 100) / visibleCount}% + ${rubberOffset}px))`,
               }}
             >
               {filteredProjects.map((project) => (
@@ -262,9 +288,13 @@ export default function WorksSection({ onSelectProject }) {
               <button
                 type="button"
                 onClick={handlePrev}
-                disabled={currentIndex === 0}
+                aria-disabled={currentIndex === 0}
                 aria-label="Previous projects"
-                className="w-9 h-9 rounded-full border border-white/10 bg-[#111813] text-white flex items-center justify-center hover:border-[#5CE65C] hover:text-[#5CE65C] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className={`w-10 h-10 rounded-full border border-white/10 bg-[#111813] text-white flex items-center justify-center transition-colors ${
+                  currentIndex === 0
+                    ? 'opacity-40 hover:border-white/25'
+                    : 'hover:border-[#5CE65C] hover:text-[#5CE65C]'
+                }`}
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -280,10 +310,10 @@ export default function WorksSection({ onSelectProject }) {
                       aria-selected={isActive}
                       aria-label={`Show projects starting at slide ${idx + 1}`}
                       onClick={() => setCurrentIndex(idx)}
-                      className={`h-2 rounded-full transition-all duration-300 ${
+                      className={`h-2.5 rounded-full transition-all duration-300 ${
                         isActive
                           ? 'w-7 bg-[#5CE65C] shadow-[0_0_12px_rgba(92,230,92,0.7)]'
-                          : 'w-2 bg-white/20 hover:bg-white/40'
+                          : 'w-2.5 bg-white/20 hover:bg-white/40'
                       }`}
                     />
                   );
@@ -293,9 +323,13 @@ export default function WorksSection({ onSelectProject }) {
               <button
                 type="button"
                 onClick={handleNext}
-                disabled={currentIndex >= maxIndex}
+                aria-disabled={currentIndex >= maxIndex}
                 aria-label="Next projects"
-                className="w-9 h-9 rounded-full border border-white/10 bg-[#111813] text-white flex items-center justify-center hover:border-[#5CE65C] hover:text-[#5CE65C] disabled:opacity-30 disabled:pointer-events-none transition-colors"
+                className={`w-10 h-10 rounded-full border border-white/10 bg-[#111813] text-white flex items-center justify-center transition-colors ${
+                  currentIndex >= maxIndex
+                    ? 'opacity-40 hover:border-white/25'
+                    : 'hover:border-[#5CE65C] hover:text-[#5CE65C]'
+                }`}
               >
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </button>

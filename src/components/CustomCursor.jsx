@@ -13,12 +13,14 @@ export default function CustomCursor() {
 
     setEnabled(true);
 
-    let targetX = -100;
-    let targetY = -100;
-    let currentX = -100;
-    let currentY = -100;
+    let targetX = -400;
+    let targetY = -400;
+    let currentX = -400;
+    let currentY = -400;
     let isVisible = false;
     let rafId = null;
+
+    const root = document.documentElement;
 
     const animate = () => {
       currentX += (targetX - currentX) * 0.18;
@@ -28,6 +30,10 @@ export default function CustomCursor() {
         orbRef.current.style.transform = `translate3d(${currentX - 17}px, ${currentY - 17}px, 0)`;
         orbRef.current.style.opacity = isVisible ? '1' : '0';
       }
+
+      root.style.setProperty('--spot-x', `${currentX}px`);
+      root.style.setProperty('--spot-y', `${currentY}px`);
+      root.style.setProperty('--spot-opacity', isVisible ? '1' : '0');
 
       rafId = window.requestAnimationFrame(animate);
     };
@@ -53,6 +59,9 @@ export default function CustomCursor() {
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
       document.removeEventListener('mouseleave', onMouseLeave);
+      root.style.removeProperty('--spot-x');
+      root.style.removeProperty('--spot-y');
+      root.style.removeProperty('--spot-opacity');
       if (rafId !== null) window.cancelAnimationFrame(rafId);
     };
   }, []);

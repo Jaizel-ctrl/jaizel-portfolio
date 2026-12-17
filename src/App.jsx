@@ -5,6 +5,7 @@ import Footer from './components/Footer';
 import Navbar from './components/Navbar';
 import ProjectCaseStudyModal from './components/ProjectCaseStudyModal';
 import ResumeModal from './components/ResumeModal';
+import SpotlightReveal from './components/SpotlightReveal';
 import HeroSection from './sections/HeroSection';
 import AboutSection from './sections/AboutSection';
 import WorksSection from './sections/WorksSection';
@@ -84,25 +85,28 @@ export default function App() {
         aria-hidden="true"
       />
 
-      {/* Glowing Custom Cursor Follower */}
+      {/* Glowing Custom Cursor Follower & Spotlight Reveal Blueprint Layer */}
+      <SpotlightReveal />
       <CustomCursor />
 
       {/* Top Navigation Bar */}
       <Navbar activeSection={activeSection} />
 
-      {/* Main Content: Hero, About Me, View My Work, What I Build, My Skills & Certificates */}
-      <main className="relative z-10">
-        <HeroSection />
-        <AboutSection onOpenResume={() => setResumeOpen(true)} />
-        <WorksSection onSelectProject={setSelectedProject} />
-        <WhatIBuildSection />
-        <SkillsSection />
-        <CertificatesSection onSelectCertificate={setSelectedCertificate} />
-        <ContactSection />
-      </main>
+      {/* Main Content: Stage the focus when any modal is open */}
+      <div className={`stage-focus-target ${resumeOpen || selectedProject || selectedCertificate ? 'stage-focus-dimmed' : ''}`}>
+        <main className="relative z-10">
+          <HeroSection />
+          <AboutSection onOpenResume={() => setResumeOpen(true)} />
+          <WorksSection onSelectProject={setSelectedProject} />
+          <WhatIBuildSection />
+          <SkillsSection />
+          <CertificatesSection onSelectCertificate={setSelectedCertificate} />
+          <ContactSection />
+        </main>
 
-      {/* Minimalist Footer */}
-      <Footer />
+        {/* Minimalist Footer */}
+        <Footer />
+      </div>
 
       {/* Honest Resume Overview Modal */}
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />

@@ -172,21 +172,167 @@
   transition: opacity 200ms ease;
 }
 
-/* Scroll reveal for About section */
+/* Spotlight Reveal: cursor acts as a flashlight showing a hidden blueprint layer */
+.spotlight-reveal-layer {
+  opacity: var(--spot-opacity, 0);
+  -webkit-mask-image: radial-gradient(
+    260px circle at var(--spot-x, -400px) var(--spot-y, -400px),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 46%,
+    transparent 76%
+  );
+  mask-image: radial-gradient(
+    260px circle at var(--spot-x, -400px) var(--spot-y, -400px),
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.45) 46%,
+    transparent 76%
+  );
+}
+
+.spotlight-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(92, 230, 92, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92, 230, 92, 0.13) 1px, transparent 1px),
+    linear-gradient(to right, rgba(92, 230, 92, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(92, 230, 92, 0.24) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+}
+
+/* Split-Flap Mechanical Departure-Board Tile */
+@keyframes splitFlapSnap {
+  0% {
+    transform: perspective(260px) rotateX(-68deg);
+  }
+  100% {
+    transform: perspective(260px) rotateX(0deg);
+  }
+}
+
+.split-flap-tile {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 8px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+}
+
+.split-flap-flipping {
+  animation: splitFlapSnap 90ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+/* Kinetic "Jaizel" Hero Card Typography & Animations */
+.font-syne {
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+}
+
+@keyframes jaizelLetterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.75) rotate(-6deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.06) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes jaizelFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes cardShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+.animate-jaizel-letter {
+  animation: jaizelLetterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-jaizel-float {
+  animation: jaizelFloat 4.2s ease-in-out infinite;
+}
+
+.animate-card-shimmer {
+  animation: cardShimmer 4.5s ease-in-out infinite;
+}
+
+/* 5. Reveal with masks (and < 400ms Doherty Threshold response) */
 .reveal-up {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
+  clip-path: inset(0 0 14% 0);
+  transition: opacity 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal-up.is-visible {
   opacity: 1;
   transform: translateY(0);
+  clip-path: inset(0 0 0% 0);
+}
+
+/* 1. Pulse to confirm */
+@keyframes confirmPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(92, 230, 92, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(92, 230, 92, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(92, 230, 92, 0);
+  }
+}
+
+.animate-confirm-pulse {
+  animation: confirmPulse 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 2. Expand the same element (Modals) */
+@keyframes modalExpandIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-expand {
+  animation: modalExpandIn 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 6. Stage the focus (background dims & recedes when modal is open) */
+.stage-focus-target {
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease,
+    filter 280ms ease;
+}
+
+.stage-focus-dimmed {
+  transform: scale(0.985);
+  opacity: 0.45;
+  filter: blur(2px);
 }
 
 @media (pointer: coarse) {
-  .cursor-orb {
+  .cursor-orb,
+  .spotlight-reveal-layer {
     display: none;
   }
 }
@@ -201,7 +347,8 @@
     transition-duration: 0.01ms !important;
   }
 
-  .cursor-orb {
+  .cursor-orb,
+  .spotlight-reveal-layer {
     display: none;
   }
 
