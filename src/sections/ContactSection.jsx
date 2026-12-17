@@ -7,6 +7,8 @@ import {
   Loader2,
   Mail,
 } from 'lucide-react';
+import CrossfadeIcon from '../components/CrossfadeIcon';
+import MagneticText from '../components/MagneticText';
 
 const EMAIL_ADDRESS = 'benedictojaizelmae@gmail.com';
 
@@ -149,7 +151,10 @@ export default function ContactSection() {
         {/* Centered Heading + 1-Line Subtitle */}
         <div className="text-center max-w-2xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white">
-            Contact <span className="text-[#5CE65C]">Me</span>
+            <MagneticText text="Contact" radius={80} strength={11} />{' '}
+            <span className="text-[#5CE65C]">
+              <MagneticText text="Me" radius={80} strength={11} />
+            </span>
           </h2>
           <p className="text-sm sm:text-[15px] text-[#A3A3A3] leading-relaxed">
             Interested in working together or have an internship opportunity? Send me a message.
@@ -211,19 +216,29 @@ export default function ContactSection() {
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="w-full rounded-full bg-[#5CE65C] hover:bg-[#4ADE80] disabled:opacity-70 disabled:cursor-not-allowed text-[#070B08] font-bold text-sm py-3.5 px-6 inline-flex items-center justify-center gap-2 transition-all shadow-[0_0_24px_-6px_rgba(92,230,92,0.55)] cursor-pointer"
+              className={`w-full rounded-full bg-[#5CE65C] hover:bg-[#4ADE80] disabled:opacity-70 disabled:cursor-not-allowed text-[#070B08] font-bold text-sm py-3.5 px-6 inline-flex items-center justify-center gap-2 transition-all shadow-[0_0_24px_-6px_rgba(92,230,92,0.55)] cursor-pointer ${
+                status === 'success' ? 'animate-confirm-pulse' : ''
+              }`}
             >
-              {status === 'submitting' ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                  <span>Sending...</span>
-                </>
-              ) : (
-                <>
-                  <span>Send Message</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </>
-              )}
+              <span>
+                {status === 'submitting'
+                  ? 'Sending...'
+                  : status === 'success'
+                  ? 'Message Sent'
+                  : 'Send Message'}
+              </span>
+              <CrossfadeIcon
+                active={status === 'submitting' || status === 'success'}
+                className="w-4 h-4"
+                defaultIcon={<ArrowRight className="w-4 h-4" />}
+                activeIcon={
+                  status === 'submitting' ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Check className="w-4 h-4" />
+                  )
+                }
+              />
             </button>
 
             {status === 'success' && statusMessage && (
@@ -272,17 +287,18 @@ export default function ContactSection() {
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
                   title="Copy email"
-                  className={`w-9 h-9 rounded-full border flex items-center justify-center transition-colors ${
+                  className={`w-10 h-10 rounded-full border flex items-center justify-center transition-colors ${
                     copiedEmail
-                      ? 'border-[#5CE65C]/60 bg-[#5CE65C]/15 text-[#5CE65C]'
+                      ? 'animate-confirm-pulse border-[#5CE65C]/60 bg-[#5CE65C]/15 text-[#5CE65C]'
                       : 'border-white/10 bg-white/[0.04] text-[#A3A3A3] hover:border-[#5CE65C]/50 hover:text-[#5CE65C]'
                   }`}
                 >
-                  {copiedEmail ? (
-                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-                  )}
+                  <CrossfadeIcon
+                    active={copiedEmail}
+                    className="w-4 h-4"
+                    defaultIcon={<Copy className="w-4 h-4" />}
+                    activeIcon={<Check className="w-4 h-4" />}
+                  />
                 </button>
 
                 <span

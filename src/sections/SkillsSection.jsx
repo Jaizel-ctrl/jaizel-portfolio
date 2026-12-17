@@ -1,5 +1,6 @@
 import React from 'react';
 import { LayoutTemplate, Server, Wrench } from 'lucide-react';
+import MagneticText from '../components/MagneticText';
 import TechSkillIcon from '../components/TechSkillIcon';
 import { SKILL_CATEGORIES } from '../data/skillsAndServices';
 
@@ -16,7 +17,10 @@ export default function SkillsSection() {
         {/* Centered Heading + Subtitle */}
         <div className="text-center max-w-xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white">
-            My <span className="text-[#5CE65C]">Skills</span>
+            <MagneticText text="My" radius={80} strength={11} />{' '}
+            <span className="text-[#5CE65C]">
+              <MagneticText text="Skills" radius={80} strength={11} />
+            </span>
           </h2>
           <p className="text-sm sm:text-[15px] text-[#A3A3A3] leading-relaxed">
             Technologies and tools I have practiced and applied across academic, personal, and hackathon projects.

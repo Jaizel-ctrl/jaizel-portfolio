@@ -29,7 +29,7 @@ export default function ResumeModal({ isOpen, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-4xl rounded-3xl border border-white/10 bg-[#111813] p-4 sm:p-6 shadow-2xl space-y-4"
+        className="animate-modal-expand w-full max-w-4xl rounded-3xl border border-white/10 bg-[#111813] p-4 sm:p-6 shadow-2xl space-y-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}

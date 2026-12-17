@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, Code2, Cpu, Database, Sparkles } from 'lucide-react';
+import MagneticText from '../components/MagneticText';
 import { WHAT_I_BUILD_ITEMS } from '../data/skillsAndServices';
 
 const ICON_MAP = {
@@ -22,7 +23,10 @@ export default function WhatIBuildSection() {
         {/* Centered Heading */}
         <div className="text-center">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white">
-            What I <span className="text-[#5CE65C]">Build</span>
+            <MagneticText text="What I" radius={80} strength={11} />{' '}
+            <span className="text-[#5CE65C]">
+              <MagneticText text="Build" radius={80} strength={11} />
+            </span>
           </h2>
         </div>
 

@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Calendar, Check, Copy } from 'lucide-react';
+import CrossfadeIcon from '../components/CrossfadeIcon';
+import MagneticText from '../components/MagneticText';
 import { CERTIFICATES } from '../data/certificates';
 
 export default function CertificatesSection({ onSelectCertificate }) {
@@ -50,7 +52,10 @@ export default function CertificatesSection({ onSelectCertificate }) {
         {/* Centered Heading + 1-Line Subtitle */}
         <div className="text-center max-w-2xl mx-auto space-y-4">
           <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-[-0.03em] text-white">
-            Certificates &amp; <span className="text-[#5CE65C]">Achievements</span>
+            <MagneticText text="Certificates &" radius={80} strength={11} />{' '}
+            <span className="text-[#5CE65C]">
+              <MagneticText text="Achievements" radius={80} strength={11} />
+            </span>
           </h2>
           <p className="text-sm sm:text-[15px] text-[#A3A3A3] leading-relaxed">
             Verified training completions and hackathon participation credentials.
@@ -137,23 +142,19 @@ export default function CertificatesSection({ onSelectCertificate }) {
                       type="button"
                       onClick={(e) => handleCopyId(e, cert)}
                       aria-label={`Copy ${cert.codeLabel} for ${cert.title}`}
-                      className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold border transition-colors ${
+                      className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 min-h-[34px] text-[11px] font-semibold border transition-colors ${
                         isCopied
-                          ? 'border-[#5CE65C]/60 bg-[#5CE65C]/15 text-[#5CE65C]'
+                          ? 'animate-confirm-pulse border-[#5CE65C]/60 bg-[#5CE65C]/15 text-[#5CE65C]'
                           : 'border-white/10 bg-white/[0.04] text-[#D4D4D4] hover:border-[#5CE65C]/50 hover:text-[#5CE65C]'
                       }`}
                     >
-                      {isCopied ? (
-                        <>
-                          <Check className="w-3 h-3" aria-hidden="true" />
-                          <span>Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3 h-3" aria-hidden="true" />
-                          <span>Copy ID</span>
-                        </>
-                      )}
+                      <CrossfadeIcon
+                        active={isCopied}
+                        className="w-3.5 h-3.5"
+                        defaultIcon={<Copy className="w-3 h-3" />}
+                        activeIcon={<Check className="w-3 h-3" />}
+                      />
+                      <span>{isCopied ? 'Copied' : 'Copy ID'}</span>
                     </button>
                   </div>
                 </div>
